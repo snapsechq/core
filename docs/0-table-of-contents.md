@@ -36,6 +36,12 @@ Covers message broker architecture, confirm channels, messaging patterns, connec
 - [2. Messaging Patterns & API](./rabbitmq/2-messaging-patterns-and-api.md): Topic exchange (asynchronous domain events), Direct queue (worker tasks), Fanout broadcast, and URL helper API.
 - [3. Service Migration & Adapter Pattern](./rabbitmq/3-service-migration-and-adapter-pattern.md): Zero-refactoring adapter pattern in microservices, preserving 40+ imports, Docker BuildKit secret mount, and PM2 verification.
 
+### 5. [Integration Module](./integration/0-table-of-contents.md)
+Covers the shared provider runtime, `integration-service` vs `core/integration` boundaries, provider definitions, and `ConfigResolver`.
+- [1. Overview & Architecture](./integration/1-overview-and-architecture.md): Core flow and responsibilities of `integration-service` vs `@snapsechq/core/integration`.
+- [2. Providers, Definitions & ConfigResolver](./integration/2-providers-and-definitions.md): `Integration`, `Provider`, `ConfigResolver`, and `definitions/`.
+- [3. Setup, Usage & API Reference](./integration/3-usage-and-api.md): Initialization, `instanceId` vs direct `config` calls, and shutdown.
+
 ---
 
 [Next: 1. Setup and Usage ➡️](./setup-and-usage/0-table-of-contents.md)

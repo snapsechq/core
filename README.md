@@ -9,7 +9,7 @@ Centralized platform utilities and security packages for the Snapsec microservic
 * **Authentication (`./authentication`)**: Multi-strategy authentication middleware supporting RS256 JWT validation, API Keys, Internal Service Keys, and Intermediary Gateway tokens.
 * **Authorization (`./authorization`)**: Declarative 3-layer authorization engine (`require`, `can`, resource policies, global RBAC matrices).
 * **RabbitMQ (`./rabbitmq`)**: Resilient message broker client with dedicated confirm channel, consumer channel pooling, and exponential backoff retry logic.
-* **Integration (`./integration`)**: Multi-cloud provider integration infrastructure (AWS, Azure, GCP, Oracle Cloud).
+* **Integration (`./integration`)**: Shared provider integration runtime, definitions, and credential resolver for Cloud (AWS, Azure, GCP, Oracle), VCS (GitHub, GitLab), and AI providers.
 
 ---
 
@@ -114,4 +114,5 @@ Full architectural documentation and integration runbooks are available in the [
 * [Authentication Architecture](./docs/authentication/0-table-of-contents.md)
 * [Authorization Architecture](./docs/authorization/0-table-of-contents.md)
 * [RabbitMQ Architecture](./docs/rabbitmq/0-table-of-contents.md)
+* [Integration Architecture](./docs/integration/0-table-of-contents.md)
 * [Contributing & Adding Modules](./docs/setup-and-usage/5-contributing.md)

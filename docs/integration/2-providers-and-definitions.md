@@ -1,0 +1,35 @@
+# 2. Providers, Definitions & ConfigResolver
+
+## Three Core Abstractions
+
+1. **`Integration` (`src/integration/integration.js`)**
+   - Manages a MongoDB connection pool (`MongoClient`) to the `integrations` database with exponential backoff reconnects.
+   - Loads integration instances from the `integrations` collection by `_id` and decrypts AES-256-CBC credentials via `decryptConfig()`.
+   - Acts as the factory entry point: `integration.getProvider(integrationId)`.
+
+2. **`Provider` & `BaseProvider` (`src/integration/providers/provider.js`, `base.provider.js`)**
+   - Maintains the registry of supported providers and checks availability via `Provider.isProviderAvailable(integrationId)`.
+   - Provider classes contain pure API/SDK communication and response parsing with zero dependency on Mongoose or HTTP layers:
+     - **Cloud**: `aws-provider`, `azure-provider`, `gcp-provider`, `oracle-provider`
+     - **VCS**: `github-provider`, `gitlab-provider`
+     - **AI**: `openai-provider`, `claude-provider`, `gemini-provider`, `deepseek-provider`, `openrouter-provider`, `snapiq-provider`
+
+3. **`ConfigResolver` (`src/integration/config-resolver.js`)**
+   - Wraps each provider instance in a JavaScript `Proxy` that intercepts method calls:
+     - **Instance-based (`options.instanceId`)**: Fetches the stored integration document from MongoDB, decrypts its `config`, and injects it into the provider method.
+     - **Direct-based (`options.config`)**: Forwards the provided `config` directly to the provider method without touching MongoDB (used during installation verification).
+
+---
+
+## Definitions (`src/integration/definitions/`)
+
+`supported-integrations.json` and `definitions/index.js` export the canonical metadata catalog consumed by `integration-service` and other services:
+
+- `supportedIntegrations`: Full catalog object (`categories` + `integrations` definitions).
+- `getSupportedIntegrations()`: Returns the supported integrations list.
+- `getCategories()`: Returns available integration categories (e.g., `cloud-infra`, `code-repo`, `ai`).
+- `getIntegrationDefinition(id)`: Looks up a single integration definition by ID.
+
+---
+
+[⬅️ Previous: 1. Overview & Architecture](./1-overview-and-architecture.md) | [Next: 3. Setup, Usage & API Reference ➡️](./3-usage-and-api.md)
