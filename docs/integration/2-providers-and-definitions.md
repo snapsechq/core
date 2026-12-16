@@ -13,6 +13,7 @@
      - **Cloud**: `aws-provider`, `azure-provider`, `gcp-provider`, `oracle-provider`
      - **VCS**: `github-provider`, `gitlab-provider`
      - **AI**: `openai-provider`, `claude-provider`, `gemini-provider`, `deepseek-provider`, `openrouter-provider`, `snapiq-provider`
+     - **AssetIQ Ingress**: `crt-provider`, `censys-provider`, `hackertarget-provider`, `slack-provider`, `cloudflare-provider`, `hostinger-provider`, `google-provider`, `gsheet-provider`, `postman-provider`, `swagger-provider`, `dns-provider`, `sslcert-provider`
 
 3. **`ConfigResolver` (`src/integration/config-resolver.js`)**
    - Wraps each provider instance in a JavaScript `Proxy` that intercepts method calls:
