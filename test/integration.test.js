@@ -710,6 +710,95 @@ describe("@snapsechq/core - Integration Module", () => {
             await expect(GithubProvider.executeCapability("non-existent-method", { pat: "ghp_mock" }))
                 .rejects.toThrow("Capability 'non-existent-method' is not supported for GitHub");
         });
+
+        it("executes getRepository capability and returns normalized repository schema", async () => {
+            const mockGet = vi.spyOn(axios, "get").mockResolvedValue({
+                data: {
+                    id: 42,
+                    name: "core",
+                    full_name: "snapsechq/core",
+                    description: "Core utilities",
+                    private: true,
+                    default_branch: "main",
+                },
+            });
+
+            const data = await GithubProvider.executeCapability("repo", { pat: "ghp_mock" }, {
+                repositoryName: "https://github.com/snapsechq/core.git",
+            });
+
+            expect(data).toMatchObject({
+                value: "snapsechq/core",
+                properties: {
+                    id: 42,
+                    name: "core",
+                    fullName: "snapsechq/core",
+                    description: "Core utilities",
+                    isPrivate: true,
+                    defaultBranch: "main",
+                },
+            });
+            expect(mockGet).toHaveBeenCalledWith(
+                "https://api.github.com/repos/snapsechq/core",
+                expect.objectContaining({
+                    headers: expect.objectContaining({ Authorization: "token ghp_mock" }),
+                })
+            );
+        });
+
+        it("executes getTree capability without token for public repositories", async () => {
+            const mockGet = vi.spyOn(axios, "get").mockResolvedValue({
+                data: {
+                    tree: [
+                        { path: "package.json", type: "blob", size: 120 },
+                    ],
+                },
+            });
+
+            const tree = await GithubProvider.executeCapability("tree", null, {
+                repositoryName: "snapsechq/core",
+                branch: "main",
+            });
+
+            expect(tree).toEqual([{ path: "package.json", type: "blob", size: 120 }]);
+            const callOpts = mockGet.mock.calls[0][1];
+            expect(callOpts.headers.Authorization).toBeUndefined();
+            expect(mockGet).toHaveBeenCalledWith(
+                "https://api.github.com/repos/snapsechq/core/git/trees/main",
+                expect.objectContaining({ params: { recursive: 1 } })
+            );
+        });
+
+        it("executes getFileContent capability and decodes base64 content", async () => {
+            const encoded = Buffer.from('{"name":"demo"}', "utf-8").toString("base64");
+            const mockGet = vi.spyOn(axios, "get").mockResolvedValue({
+                data: {
+                    path: "sub/package.json",
+                    sha: "abc123",
+                    size: 15,
+                    encoding: "base64",
+                    content: encoded,
+                },
+            });
+
+            const file = await GithubProvider.executeCapability("file-content", { pat: "ghp_mock" }, {
+                repositoryName: "snapsechq/core",
+                path: "sub/package.json",
+                branch: "main",
+            });
+
+            expect(file).toMatchObject({
+                path: "sub/package.json",
+                sha: "abc123",
+                size: 15,
+                encoding: "base64",
+                rawContent: '{"name":"demo"}',
+            });
+            expect(mockGet).toHaveBeenCalledWith(
+                "https://api.github.com/repos/snapsechq/core/contents/sub/package.json",
+                expect.objectContaining({ params: { ref: "main" } })
+            );
+        });
     });
 
     describe("GitlabProvider", () => {
