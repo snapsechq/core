@@ -26,8 +26,8 @@
 `supported-integrations.json` and `definitions/index.js` export the canonical metadata catalog consumed by `integration-service` and other services:
 
 - `supportedIntegrations`: Full catalog object (`categories` + `integrations` definitions).
-- `getSupportedIntegrations()`: Returns the supported integrations list.
-- `getCategories()`: Returns available integration categories (e.g., `cloud-infra`, `code-repo`, `ai`).
+- `getSupportedIntegrations(filter)`: Returns the supported integrations list (optionally filtered by `id`, `category`, or `product` such as `AUTO-PT`, `AUTOMATIONS`, or `ASSETIQ`).
+- `getCategories()`: Returns available integration categories (e.g., `cloud-infra`, `code-repo`, `AI`, `certificate-transparency`, `network-intelligence`, `dns-network`, `communication`, `identity-saas`, `data-import`).
 - `getIntegrationDefinition(id)`: Looks up a single integration definition by ID.
 
 ---

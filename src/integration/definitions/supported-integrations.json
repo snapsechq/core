@@ -17,7 +17,12 @@
     { "value": "network-scanning", "label": "Network Scanning" },
     { "value": "docker-image-scanning", "label": "Docker Image Scanning" },
     { "value": "dependency-scanning", "label": "Dependency Scanning" },
-    { "value": "iac-scanning", "label": "IAC Scanning" }
+    { "value": "iac-scanning", "label": "IAC Scanning" },
+    { "value": "certificate-transparency", "label": "Certificate Transparency" },
+    { "value": "network-intelligence", "label": "Network Intelligence" },
+    { "value": "communication", "label": "Communication" },
+    { "value": "dns-network", "label": "DNS & Network" },
+    { "value": "identity-saas", "label": "Identity & SaaS" }
   ],
   "integrations": [
     {
@@ -94,13 +99,55 @@
       "title": "Oracle Cloud Infrastructure",
       "description": "Fetch cloud assets and security postures from Oracle Cloud Infrastructure",
       "category": ["cloud-infra"],
-      "products": ["AUTO-PT"],
+      "products": ["AUTO-PT", "ASSETIQ"],
       "logo": "/new-adapter-logos/oracle.svg",
       "docs_url": "https://docs.snapsec.co/integrations/cspm/oracle",
       "installable": true,
       "manual_integration_required": false,
       "is_installed": false,
-      "supported": true
+      "supported": true,
+      "config_fields": [
+        {
+          "name": "tenancyId",
+          "label": "Tenancy OCID",
+          "type": "text",
+          "required": true,
+          "placeholder": "ocid1.tenancy.oc1...",
+          "description": "Your OCI Tenancy OCID"
+        },
+        {
+          "name": "userId",
+          "label": "User OCID",
+          "type": "text",
+          "required": true,
+          "placeholder": "ocid1.user.oc1...",
+          "description": "Your OCI User OCID"
+        },
+        {
+          "name": "fingerprint",
+          "label": "API Key Fingerprint",
+          "type": "text",
+          "required": true,
+          "placeholder": "xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx",
+          "description": "Fingerprint of your OCI API signing key"
+        },
+        {
+          "name": "privateKey",
+          "label": "Private Key",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "-----BEGIN RSA PRIVATE KEY-----",
+          "description": "Your OCI API private key (PEM format)"
+        },
+        {
+          "name": "region",
+          "label": "Region",
+          "type": "text",
+          "required": true,
+          "placeholder": "us-ashburn-1",
+          "description": "OCI region identifier"
+        }
+      ]
     },
     {
       "type": "ingress",
@@ -108,13 +155,23 @@
       "title": "GitHub",
       "description": "Integrate GitHub to fetch your repository data",
       "category": ["code-repo"],
-      "products": ["AUTO-PT"],
+      "products": ["AUTO-PT", "ASSETIQ"],
       "logo": "/new-adapter-logos/github.svg",
       "docs_url": "https://docs.snapsec.co/integrations/aim/github",
       "installable": true,
       "manual_integration_required": false,
       "is_installed": false,
-      "supported": true
+      "supported": true,
+      "config_fields": [
+        {
+          "name": "accessToken",
+          "label": "Access Token",
+          "type": "password",
+          "required": true,
+          "placeholder": "ghp_xxxxxxxxxxxx",
+          "description": "GitHub Personal Access Token with repo access"
+        }
+      ]
     },
     {
       "type": "ingress",
@@ -122,13 +179,31 @@
       "title": "GitLab",
       "description": "Integrate GitLab to fetch your repository data",
       "category": ["code-repo"],
-      "products": ["AUTO-PT"],
+      "products": ["AUTO-PT", "ASSETIQ"],
       "logo": "/new-adapter-logos/gitlab.svg",
       "docs_url": "https://docs.snapsec.co/integrations/aim/gitlab",
       "installable": true,
       "manual_integration_required": false,
       "is_installed": false,
-      "supported": true
+      "supported": true,
+      "config_fields": [
+        {
+          "name": "accessToken",
+          "label": "Access Token",
+          "type": "password",
+          "required": true,
+          "placeholder": "glpat-xxxxxxxxxxxx",
+          "description": "GitLab Personal Access Token"
+        },
+        {
+          "name": "gitlabUrl",
+          "label": "GitLab URL",
+          "type": "text",
+          "required": false,
+          "placeholder": "https://gitlab.com",
+          "description": "GitLab instance URL (defaults to gitlab.com)"
+        }
+      ]
     },
     {
       "type": "ai-provider",
@@ -385,11 +460,21 @@
       "title": "Postman",
       "description": "Import Postman collections to automatically discover API endpoints, variables, and authentication flows for security testing.",
       "category": ["api-testing", "data-import"],
-      "products": ["AUTO-PT"],
+      "products": ["AUTO-PT", "ASSETIQ"],
       "supported": true,
       "installable": true,
       "docs_url": "https://docs.snapsec.co/integrations/postman",
-      "logo": "https://cdn.simpleicons.org/postman"
+      "logo": "https://cdn.simpleicons.org/postman",
+      "config_fields": [
+        {
+          "name": "apiKey",
+          "label": "API Key",
+          "type": "password",
+          "required": true,
+          "placeholder": "Enter your Postman API key",
+          "description": "Your Postman API key for authentication"
+        }
+      ]
     },
     {
       "type": "api-testing",
@@ -397,11 +482,21 @@
       "title": "Swagger / OpenAPI",
       "description": "Ingest OpenAPI (Swagger) specifications to map API surface area, validate schemas, and perform automated vulnerability analysis.",
       "category": ["api-testing", "data-import"],
-      "products": ["AUTO-PT"],
+      "products": ["AUTO-PT", "ASSETIQ"],
       "supported": true,
       "installable": true,
       "docs_url": "https://docs.snapsec.co/integrations/swagger",
-      "logo": "https://cdn.simpleicons.org/swagger"
+      "logo": "https://cdn.simpleicons.org/swagger",
+      "config_fields": [
+        {
+          "name": "swaggerUrl",
+          "label": "Swagger URL",
+          "type": "text",
+          "required": true,
+          "placeholder": "https://api.example.com/swagger.json",
+          "description": "URL to your Swagger/OpenAPI specification"
+        }
+      ]
     },
     {
       "type": "api-testing",
@@ -474,6 +569,276 @@
       "installable": false,
       "docs_url": "https://docs.snapsec.co/integrations/aws-api-gateway",
       "logo": "https://icon.icepanel.io/AWS/svg/App-Integration/API-Gateway.svg"
+    },
+    {
+      "type": "ingress",
+      "id": "crt",
+      "title": "CRT",
+      "description": "Fetch subdomains from crt.sh certificate transparency data",
+      "category": ["certificate-transparency"],
+      "products": ["ASSETIQ"],
+      "logo": "/new-adapter-logos/crt.svg",
+      "docs_url": "https://docs.snapsec.co/integrations/assetiq/crt",
+      "installable": true,
+      "manual_integration_required": false,
+      "is_installed": false,
+      "supported": true,
+      "config_fields": [
+        {
+          "name": "domain",
+          "label": "Domain",
+          "type": "text",
+          "required": true,
+          "placeholder": "example.com",
+          "description": "The domain to search for certificates"
+        }
+      ]
+    },
+    {
+      "type": "ingress",
+      "id": "censys",
+      "title": "Censys",
+      "description": "Integrate Censys to discover assets from internet scanning data",
+      "category": ["network-intelligence"],
+      "products": ["ASSETIQ"],
+      "logo": "/new-adapter-logos/censys.svg",
+      "docs_url": "https://docs.snapsec.co/integrations/assetiq/censys",
+      "installable": true,
+      "manual_integration_required": false,
+      "is_installed": false,
+      "supported": true,
+      "config_fields": [
+        {
+          "name": "apiId",
+          "label": "API ID",
+          "type": "text",
+          "required": true,
+          "placeholder": "Enter your Censys API ID",
+          "description": "Your Censys API ID"
+        },
+        {
+          "name": "apiSecret",
+          "label": "API Secret",
+          "type": "password",
+          "required": true,
+          "placeholder": "Enter your Censys API Secret",
+          "description": "Your Censys API Secret"
+        },
+        {
+          "name": "domain",
+          "label": "Domain",
+          "type": "text",
+          "required": true,
+          "placeholder": "example.com",
+          "description": "Domain to search in Censys"
+        }
+      ]
+    },
+    {
+      "type": "ingress",
+      "id": "hackertarget",
+      "title": "HackerTarget",
+      "description": "Run HackerTarget reconnaissance tools on a domain",
+      "category": ["network-intelligence"],
+      "products": ["ASSETIQ"],
+      "logo": "/new-adapter-logos/hackertarget.svg",
+      "docs_url": "https://docs.snapsec.co/integrations/assetiq/hackertarget",
+      "installable": true,
+      "manual_integration_required": false,
+      "is_installed": false,
+      "supported": true,
+      "config_fields": [
+        {
+          "name": "domain",
+          "label": "Domain",
+          "type": "text",
+          "required": true,
+          "placeholder": "example.com",
+          "description": "Domain to scan with HackerTarget"
+        }
+      ]
+    },
+    {
+      "type": "ingress",
+      "id": "slack",
+      "title": "Slack",
+      "description": "Integrate Slack to fetch your employee and workspace data",
+      "category": ["communication"],
+      "products": ["ASSETIQ"],
+      "logo": "/new-adapter-logos/slack.svg",
+      "docs_url": "https://docs.snapsec.co/integrations/assetiq/slack",
+      "installable": true,
+      "manual_integration_required": false,
+      "is_installed": false,
+      "supported": true,
+      "config_fields": [
+        {
+          "name": "accessToken",
+          "label": "Bot Token",
+          "type": "password",
+          "required": true,
+          "placeholder": "xoxb-xxxxxxxxxxxx",
+          "description": "Slack Bot User OAuth Token"
+        }
+      ]
+    },
+    {
+      "type": "ingress",
+      "id": "dns",
+      "title": "DNS Resolver",
+      "description": "Integrate DNS Resolver to fetch DNS records for your subdomains",
+      "category": ["dns-network"],
+      "products": ["ASSETIQ"],
+      "logo": "/new-adapter-logos/dns.svg",
+      "docs_url": "https://docs.snapsec.co/integrations/assetiq/dns",
+      "installable": true,
+      "manual_integration_required": false,
+      "is_installed": false,
+      "supported": true,
+      "one_click_install": true,
+      "requires_assets": true,
+      "asset_types": ["subdomain", "domain"],
+      "config_fields": []
+    },
+    {
+      "type": "ingress",
+      "id": "sslcert",
+      "title": "Cert Grabber",
+      "description": "Integrate Cert Grabber to fetch SSL certificates from your subdomain data",
+      "category": ["dns-network"],
+      "products": ["ASSETIQ"],
+      "logo": "/new-adapter-logos/sslcert.svg",
+      "docs_url": "https://docs.snapsec.co/integrations/assetiq/sslcert",
+      "installable": true,
+      "manual_integration_required": false,
+      "is_installed": false,
+      "supported": true,
+      "one_click_install": true,
+      "requires_assets": true,
+      "asset_types": ["subdomain", "domain"],
+      "config_fields": []
+    },
+    {
+      "type": "ingress",
+      "id": "gsheet",
+      "title": "Google Sheets",
+      "description": "Integrate Google Sheets to import data into your asset inventory",
+      "category": ["data-import"],
+      "products": ["ASSETIQ"],
+      "logo": "/new-adapter-logos/gsheet.svg",
+      "docs_url": "https://docs.snapsec.co/integrations/assetiq/gsheet",
+      "installable": true,
+      "manual_integration_required": false,
+      "is_installed": false,
+      "supported": true,
+      "config_fields": [
+        {
+          "name": "sheetUrl",
+          "label": "Sheet URL",
+          "type": "text",
+          "required": true,
+          "placeholder": "https://docs.google.com/spreadsheets/d/...",
+          "description": "Public Google Sheets URL"
+        }
+      ]
+    },
+    {
+      "type": "ingress",
+      "id": "cloudflare",
+      "title": "Cloudflare",
+      "description": "Integrate Cloudflare to discover assets from DNS zones",
+      "category": ["dns-network", "cloud-infra"],
+      "products": ["ASSETIQ"],
+      "logo": "/new-adapter-logos/cloudflare.svg",
+      "docs_url": "https://docs.snapsec.co/integrations/assetiq/cloudflare",
+      "installable": true,
+      "manual_integration_required": false,
+      "is_installed": false,
+      "supported": true,
+      "config_fields": [
+        {
+          "name": "apiKey",
+          "label": "API Key",
+          "type": "password",
+          "required": true,
+          "placeholder": "Enter your Cloudflare API key",
+          "description": "Cloudflare Global API Key or API Token"
+        },
+        {
+          "name": "orgWebsite",
+          "label": "Organization Website",
+          "type": "text",
+          "required": true,
+          "placeholder": "example.com",
+          "description": "Your organization's primary domain in Cloudflare"
+        }
+      ]
+    },
+    {
+      "type": "ingress",
+      "id": "hostinger",
+      "title": "Hostinger",
+      "description": "Fetch VPS, domains, DNS records, and SSL certificates from Hostinger API",
+      "category": ["cloud-infra"],
+      "products": ["ASSETIQ"],
+      "logo": "/new-adapter-logos/hostinger.svg",
+      "docs_url": "https://developers.hostinger.com/",
+      "installable": true,
+      "manual_integration_required": false,
+      "is_installed": false,
+      "supported": true,
+      "one_click_install": false,
+      "config_fields": [
+        {
+          "name": "apiKey",
+          "label": "API Key",
+          "type": "password",
+          "required": true,
+          "placeholder": "Enter your Hostinger API Key",
+          "help_text": "You can generate this key in the Hostinger control panel"
+        }
+      ]
+    },
+    {
+      "type": "ingress",
+      "id": "google",
+      "title": "Google Workspace",
+      "description": "Fetch users, groups, domains, shared drives, and OAuth apps from Google Workspace",
+      "category": ["identity-saas"],
+      "products": ["ASSETIQ"],
+      "logo": "/new-adapter-logos/google.svg",
+      "docs_url": "https://docs.snapsec.co/integrations/assetiq/google",
+      "installable": true,
+      "manual_integration_required": false,
+      "is_installed": false,
+      "supported": true,
+      "one_click_install": false,
+      "config_fields": [
+        {
+          "name": "serviceAccountKey",
+          "label": "Service Account Key (JSON)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "{ \"type\": \"service_account\", \"project_id\": \"...\", ... }",
+          "help_text": "Paste the full JSON key of a service account with domain-wide delegation enabled for the read-only Directory and Drive scopes"
+        },
+        {
+          "name": "adminEmail",
+          "label": "Admin Email",
+          "type": "text",
+          "required": true,
+          "placeholder": "admin@yourdomain.com",
+          "help_text": "A Workspace super-admin email the service account will impersonate"
+        },
+        {
+          "name": "customerId",
+          "label": "Customer ID",
+          "type": "text",
+          "required": false,
+          "placeholder": "my_customer",
+          "help_text": "Optional. Defaults to my_customer (your own account)"
+        }
+      ]
     }
   ]
 }
