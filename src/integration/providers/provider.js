@@ -12,6 +12,18 @@ import { GeminiProvider } from "./gemini-provider/gemini.provider.js";
 import { DeepseekProvider } from "./deepseek-provider/deepseek.provider.js";
 import { OpenrouterProvider } from "./openrouter-provider/openrouter.provider.js";
 import { SnapiqProvider } from "./snapiq-provider/snapiq.provider.js";
+import { CrtProvider, CrtParser } from "./crt-provider/index.js";
+import { CensysProvider, CensysParser } from "./censys-provider/index.js";
+import { HackerTargetProvider, HackerTargetParser } from "./hackertarget-provider/index.js";
+import { SlackProvider, SlackParser } from "./slack-provider/index.js";
+import { CloudflareProvider, CloudflareParser } from "./cloudflare-provider/index.js";
+import { HostingerProvider, HostingerParser } from "./hostinger-provider/index.js";
+import { PostmanProvider, PostmanParser } from "./postman-provider/index.js";
+import { SwaggerProvider, SwaggerParser } from "./swagger-provider/index.js";
+import { GsheetProvider, GsheetParser } from "./gsheet-provider/index.js";
+import { DnsProvider, DnsParser } from "./dns-provider/index.js";
+import { SslcertProvider, SslcertParser } from "./sslcert-provider/index.js";
+import { GoogleProvider, GoogleParser } from "./google-provider/index.js";
 
 const ProviderRegistry = {
     "gcp": GcpProvider,
@@ -26,6 +38,18 @@ const ProviderRegistry = {
     "deepseek": DeepseekProvider,
     "openrouter": OpenrouterProvider,
     "snapiq": SnapiqProvider,
+    "crt": CrtProvider,
+    "censys": CensysProvider,
+    "hackertarget": HackerTargetProvider,
+    "slack": SlackProvider,
+    "cloudflare": CloudflareProvider,
+    "hostinger": HostingerProvider,
+    "postman": PostmanProvider,
+    "swagger": SwaggerProvider,
+    "gsheet": GsheetProvider,
+    "dns": DnsProvider,
+    "sslcert": SslcertProvider,
+    "google": GoogleProvider,
 };
 
 export class Provider {
@@ -134,4 +158,28 @@ export {
     DeepseekProvider,
     OpenrouterProvider,
     SnapiqProvider,
+    CrtProvider,
+    CrtParser,
+    CensysProvider,
+    CensysParser,
+    HackerTargetProvider,
+    HackerTargetParser,
+    SlackProvider,
+    SlackParser,
+    CloudflareProvider,
+    CloudflareParser,
+    HostingerProvider,
+    HostingerParser,
+    PostmanProvider,
+    PostmanParser,
+    SwaggerProvider,
+    SwaggerParser,
+    GsheetProvider,
+    GsheetParser,
+    DnsProvider,
+    DnsParser,
+    SslcertProvider,
+    SslcertParser,
+    GoogleProvider,
+    GoogleParser,
 };
