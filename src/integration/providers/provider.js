@@ -1,4 +1,5 @@
 import { BaseProvider, capability } from "./base.provider.js";
+import { ScanningProvider } from "./scanning.provider.js";
 import { ConfigResolver } from "../config-resolver.js";
 import { GcpProvider } from "./gcp-provider/gcp.provider.js";
 import { AwsProvider } from "./aws-provider/aws.provider.js";
@@ -24,6 +25,14 @@ import { GsheetProvider, GsheetParser } from "./gsheet-provider/index.js";
 import { DnsProvider, DnsParser } from "./dns-provider/index.js";
 import { SslcertProvider, SslcertParser } from "./sslcert-provider/index.js";
 import { GoogleProvider, GoogleParser } from "./google-provider/index.js";
+import { QualysProvider } from "./qualys-provider/index.js";
+import { QualysWasProvider } from "./qualys-was-provider/index.js";
+import { TenableNessusProvider } from "./tenable-nessus-provider/index.js";
+import { CheckmarxProvider } from "./checkmarx-provider/index.js";
+import { NucleiProvider } from "./nuclei-provider/index.js";
+import { TrivyProvider } from "./trivy-provider/index.js";
+import { NpmAuditProvider } from "./npm-audit-provider/index.js";
+import { TrufflehogProvider } from "./trufflehog-provider/index.js";
 
 const ProviderRegistry = {
     "gcp": GcpProvider,
@@ -50,6 +59,14 @@ const ProviderRegistry = {
     "dns": DnsProvider,
     "sslcert": SslcertProvider,
     "google": GoogleProvider,
+    "qualys": QualysProvider,
+    "qualys-was": QualysWasProvider,
+    "tenable-nessus": TenableNessusProvider,
+    "checkmarx": CheckmarxProvider,
+    "nuclei": NucleiProvider,
+    "trivy": TrivyProvider,
+    "npm-audit": NpmAuditProvider,
+    "trufflehog": TrufflehogProvider,
 };
 
 export class Provider {
@@ -142,6 +159,7 @@ export class Provider {
 
 export {
     BaseProvider,
+    ScanningProvider,
     capability,
     ProviderRegistry,
     GcpProvider,
@@ -182,4 +200,12 @@ export {
     SslcertParser,
     GoogleProvider,
     GoogleParser,
+    QualysProvider,
+    QualysWasProvider,
+    TenableNessusProvider,
+    CheckmarxProvider,
+    NucleiProvider,
+    TrivyProvider,
+    NpmAuditProvider,
+    TrufflehogProvider,
 };

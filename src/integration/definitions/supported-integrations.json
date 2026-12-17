@@ -856,7 +856,12 @@
       "manual_integration_required": false,
       "is_installed": false,
       "supported": true,
-      "configurable": true
+      "configurable": true,
+      "config_fields": [
+        { "name": "apiUrl", "label": "API URL", "type": "text", "required": true, "placeholder": "https://qualysapi.qualys.com", "description": "Qualys API base URL" },
+        { "name": "username", "label": "Username", "type": "text", "required": true, "placeholder": "Enter Qualys username", "description": "Qualys API username" },
+        { "name": "password", "label": "Password", "type": "password", "required": true, "placeholder": "Enter Qualys password", "description": "Qualys API password" }
+      ]
     },
     {
       "type": "ingress",
@@ -872,7 +877,12 @@
       "manual_integration_required": false,
       "is_installed": false,
       "supported": true,
-      "configurable": true
+      "configurable": true,
+      "config_fields": [
+        { "name": "apiUrl", "label": "API URL", "type": "text", "required": true, "placeholder": "https://qualysapi.qualys.com", "description": "Qualys WAS API base URL" },
+        { "name": "username", "label": "Username", "type": "text", "required": true, "placeholder": "Enter Qualys username", "description": "Qualys API username" },
+        { "name": "password", "label": "Password", "type": "password", "required": true, "placeholder": "Enter Qualys password", "description": "Qualys API password" }
+      ]
     },
     {
       "type": "ingress",
@@ -888,7 +898,12 @@
       "manual_integration_required": false,
       "is_installed": false,
       "supported": true,
-      "configurable": true
+      "configurable": true,
+      "config_fields": [
+        { "name": "accessKey", "label": "Access Key", "type": "password", "required": true, "placeholder": "Enter Tenable/Nessus access key", "description": "Tenable/Nessus API access key" },
+        { "name": "accessSecret", "label": "Secret Key", "type": "password", "required": true, "placeholder": "Enter Tenable/Nessus secret key", "description": "Tenable/Nessus API secret key" },
+        { "name": "apiUrl", "label": "API URL", "type": "text", "required": false, "placeholder": "https://cloud.tenable.com", "description": "Nessus or Tenable API URL (defaults to https://cloud.tenable.com)" }
+      ]
     },
     {
       "type": "ingress",
@@ -936,7 +951,13 @@
       "manual_integration_required": false,
       "is_installed": false,
       "supported": true,
-      "configurable": true
+      "configurable": true,
+      "config_fields": [
+        { "name": "apiUrl", "label": "API URL", "type": "text", "required": true, "placeholder": "https://checkmarx.example.com", "description": "Checkmarx CxSAST server URL" },
+        { "name": "username", "label": "Username", "type": "text", "required": true, "placeholder": "Enter Checkmarx username", "description": "Checkmarx username" },
+        { "name": "password", "label": "Password", "type": "password", "required": true, "placeholder": "Enter Checkmarx password", "description": "Checkmarx password" },
+        { "name": "projectId", "label": "Project ID", "type": "text", "required": false, "placeholder": "Optional project ID", "description": "Optional Checkmarx project ID filter" }
+      ]
     },
     {
       "type": "ingress",
