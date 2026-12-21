@@ -907,22 +907,6 @@
     },
     {
       "type": "ingress",
-      "id": "csv",
-      "title": "CSV",
-      "description": "Import vulnerabilities from CSV files",
-      "category": ["data-import"],
-      "products": ["UNIRISK"],
-      "integration_type": "push",
-      "logo": "/new-adapter-logos/CSV.svg",
-      "docs_url": "https://docs.snapsec.co/integrations/vm",
-      "installable": true,
-      "manual_integration_required": false,
-      "is_installed": false,
-      "supported": true,
-      "configurable": false
-    },
-    {
-      "type": "ingress",
       "id": "jira",
       "title": "Jira",
       "description": "Issue tracking and project management tool integration",
