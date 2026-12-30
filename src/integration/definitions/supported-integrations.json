@@ -157,6 +157,7 @@
       "category": ["code-repo"],
       "products": ["AUTO-PT", "ASSETIQ", "UNIRISK"],
       "integration_type": "pull",
+      "supports_webhook": true,
       "logo": "/new-adapter-logos/github.svg",
       "docs_url": "https://docs.snapsec.co/integrations/aim/github",
       "installable": true,
@@ -170,7 +171,7 @@
           "type": "password",
           "required": true,
           "placeholder": "ghp_xxxxxxxxxxxx",
-          "description": "GitHub Personal Access Token with repo access"
+          "description": "GitHub Personal Access Token with repo and admin:repo_hook (webhook) permissions"
         }
       ]
     },
