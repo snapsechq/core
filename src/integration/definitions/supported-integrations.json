@@ -166,8 +166,8 @@
       "supported": true,
       "config_fields": [
         {
-          "name": "accessToken",
-          "label": "Access Token",
+          "name": "pat",
+          "label": "Personal Access Token",
           "type": "password",
           "required": true,
           "placeholder": "ghp_xxxxxxxxxxxx",
