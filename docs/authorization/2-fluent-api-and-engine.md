@@ -22,7 +22,7 @@ async function updateVulnerability(req, res, next) {
       return res.status(404).json({ success: false, error: "Vulnerability not found" });
     }
 
-    // Evaluates Super Role -> Global RBAC -> VulnerabilityPolicy
+    // Evaluates Platform Admin -> Global RBAC -> VulnerabilityPolicy
     await authorization
       .resource(vulnerability, "vulnerability")
       .for(req.user)

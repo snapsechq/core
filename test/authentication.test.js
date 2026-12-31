@@ -110,7 +110,7 @@ describe("@snapsec/authentication", () => {
 
         expect(next).toHaveBeenCalled();
         expect(req.service_req).toBe(true);
-        expect(req.user.role).toBe("Super");
+        expect(req.user.role).toBe("Admin");
     });
 
     it("enforces allowed roles", async () => {
@@ -135,7 +135,7 @@ describe("@snapsec/authentication", () => {
 
         const adminOnlyMiddleware = authSuite.auth({
             mode: "jwt",
-            roles: ["Admin", "Super"],
+            roles: ["Admin"],
         });
 
         await adminOnlyMiddleware(req, res, next);

@@ -67,7 +67,6 @@ export const Permissions = Object.freeze({
  */
 export const DefaultRolePermissions = Object.freeze({
     "Platform Admin": ["*"],
-    Super: ["*"],
     Admin: [
         "assessment:read",
         "assessment:create",

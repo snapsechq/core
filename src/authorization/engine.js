@@ -132,11 +132,11 @@ export class AuthorizationEngine {
 
         const userRoles = extractUserRoles(user);
 
-        // 1. Platform Admin and Super have universal access
-        if (userRoles.includes(Roles.SUPER) || userRoles.includes(Roles.PLATFORM_ADMIN)) {
+        // 1. Platform Admin has universal access
+        if (userRoles.includes(Roles.PLATFORM_ADMIN)) {
             return {
                 granted: true,
-                reason: "SUPER_ROLE_BYPASS",
+                reason: "PLATFORM_ADMIN_BYPASS",
                 permission,
                 resource: type,
                 action,

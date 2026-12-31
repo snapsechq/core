@@ -13,11 +13,11 @@ To provide both performance and granular security, the authorization engine in `
                                    │
                                    ▼
         ┌─────────────────────────────────────────────────────┐
-        │        LAYER 1: Identity & Super Role Bypass        │
+        │     LAYER 1: Identity & Platform Admin Bypass       │
         └──────────────────────────┬──────────────────────────┘
                                    │
                     ┌──────────────┴──────────────┐
-                 Is Super?                     Not Super
+            Is Platform Admin?           Not Platform Admin
                     │                             │
                     ▼                             ▼
               [Allow Access]     ┌──────────────────────────────────┐
@@ -43,11 +43,11 @@ To provide both performance and granular security, the authorization engine in `
 
 ## The Three Layers in Detail
 
-### Layer 1: Identity & Super Role Bypass
+### Layer 1: Identity & Platform Admin Bypass
 - **Purpose**: Fast-path execution for universal platform administrators.
 - **Rules**:
   - If no user context exists: Denied with `UNAUTHENTICATED`.
-  - If the user holds the `Super` or `Platform Admin` role: Immediately granted with `SUPER_ROLE_BYPASS`. No further RBAC or policy checks are necessary.
+  - If the user holds the `Platform Admin` role: Immediately granted with `PLATFORM_ADMIN_BYPASS`. No further RBAC or policy checks are necessary.
 
 ### Layer 2: Global Role-Based Access Control (RBAC)
 - **Purpose**: Broad coarse-grained capability checks before executing expensive database or resource inspections.

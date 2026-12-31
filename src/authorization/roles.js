@@ -2,7 +2,6 @@
  * Canonical SnapSec Roles
  */
 export const Roles = Object.freeze({
-    SUPER: "Super",
     PLATFORM_ADMIN: "Platform Admin",
     ADMIN: "Admin",
     MANAGER: "Manager",
@@ -15,7 +14,6 @@ export const Roles = Object.freeze({
  */
 export const ROLE_HIERARCHY = Object.freeze([
     Roles.PLATFORM_ADMIN,
-    Roles.SUPER,
     Roles.ADMIN,
     Roles.MANAGER,
     Roles.DEVELOPER,

@@ -142,13 +142,13 @@ function createInternalStrategy(config = {}) {
             const serviceKeyValue = req.headers?.["service-api-key"];
             if (serviceKeyValue) {
                 if (!serviceKey || serviceKeyValue !== serviceKey) throw new Error("Invalid service key");
-                return { user: { role: "Super" }, authType: "service_key", service_req: true };
+                return { user: { role: "Admin" }, authType: "service_key", service_req: true };
             }
 
             const specialAccessToken = req.headers?.["x-special-access-token"] || req.query?.special_token;
             if (specialAccessToken) {
                 if (!specialToken || specialAccessToken !== specialToken) throw new Error("Invalid special access token");
-                return { user: { role: "Super" }, authType: "special_token", service_req: true };
+                return { user: { role: "Admin" }, authType: "special_token", service_req: true };
             }
 
             throw new Error("Internal authentication credentials missing");
@@ -279,9 +279,9 @@ function createAuth(config = {}) {
         };
     }
 
-    const requireAdmin = auth({ mode: ["internal", "jwt", "api_key"], roles: ["Platform Admin", "Super", "Admin"] });
-    const requireManager = auth({ mode: ["internal", "jwt", "api_key"], roles: ["Platform Admin", "Super", "Admin", "Manager"] });
-    const requireMember = auth({ mode: ["internal", "jwt", "api_key"], roles: ["Platform Admin", "Super", "Admin", "Manager", "Developer"] });
+    const requireAdmin = auth({ mode: ["internal", "jwt", "api_key"], roles: ["Platform Admin", "Admin"] });
+    const requireManager = auth({ mode: ["internal", "jwt", "api_key"], roles: ["Platform Admin", "Admin", "Manager"] });
+    const requireMember = auth({ mode: ["internal", "jwt", "api_key"], roles: ["Platform Admin", "Admin", "Manager", "Developer"] });
     const requireWriteAccess = auth({ mode: ["internal", "jwt", "api_key"], forbidRoles: ["Auditor"] });
     const requireNonDeveloper = auth({ mode: ["internal", "jwt", "api_key"], forbidRoles: ["Developer", "Auditor"] });
     const requireAuth = auth({ mode: ["internal", "jwt", "api_key"] });

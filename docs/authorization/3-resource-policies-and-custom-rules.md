@@ -6,7 +6,7 @@ The authorization module in `@snapsechq/core` includes pre-built policy handlers
 
 | Policy | Resource Key | Built-in Rules & Guardrails |
 | :--- | :--- | :--- |
-| `AssessmentPolicy` | `assessment` | Enforces organization boundary. Prevents updates to assessments in `COMPLETED` or `LOCKED` states unless the user is an Admin or Super user. |
+| `AssessmentPolicy` | `assessment` | Enforces organization boundary. Prevents updates to assessments in `COMPLETED` or `LOCKED` states unless the user is an Admin user. |
 | `VulnerabilityPolicy` | `vulnerability` | Enforces tenant isolation. Ensures `Developer` can view and remediate assigned vulnerabilities, but restricts risk acceptance and permanent deletion to `Admin` and `Manager` roles. |
 | `AssetPolicy` | `asset` | Enforces tenant boundary and restricts bulk asset deletion or critical tag removal to Admins. |
 
@@ -50,7 +50,7 @@ class ReportPolicy {
 
   async delete({ user, resource }) {
     // Only admins can delete reports
-    return ["Admin", "Super"].includes(user.role);
+    return ["Admin"].includes(user.role);
   }
 }
 ```

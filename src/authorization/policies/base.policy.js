@@ -1,13 +1,13 @@
 import { extractUserRoles, Roles } from "../roles.js";
 
 /**
- * Checks if user is Platform Admin or Super.
+ * Checks if user is Platform Admin.
  * @param {Object} user
  * @returns {boolean}
  */
 export function isSuperOrPlatformAdmin(user) {
     const roles = extractUserRoles(user);
-    return roles.includes(Roles.SUPER) || roles.includes(Roles.PLATFORM_ADMIN);
+    return roles.includes(Roles.PLATFORM_ADMIN);
 }
 
 /**

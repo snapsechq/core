@@ -142,17 +142,17 @@ export function createAuth(config = {}) {
     // Preconfigured convenience middlewares
     const requireAdmin = auth({
         mode: ["internal", "jwt", "api_key"],
-        roles: ["Platform Admin", "Super", "Admin"],
+        roles: ["Platform Admin", "Admin"],
     });
 
     const requireManager = auth({
         mode: ["internal", "jwt", "api_key"],
-        roles: ["Platform Admin", "Super", "Admin", "Manager"],
+        roles: ["Platform Admin", "Admin", "Manager"],
     });
 
     const requireMember = auth({
         mode: ["internal", "jwt", "api_key"],
-        roles: ["Platform Admin", "Super", "Admin", "Manager", "Developer"],
+        roles: ["Platform Admin", "Admin", "Manager", "Developer"],
     });
 
     const requireWriteAccess = auth({

@@ -7,7 +7,7 @@
 | Middleware | Allowed Modes | Role Restrictions | Common Use Case |
 | :--- | :--- | :--- | :--- |
 | `requireAuth` | `internal`, `jwt`, `api_key` | All valid authenticated users | Standard endpoints where any logged-in user has read access. |
-| `requireAdmin` | `internal`, `jwt`, `api_key` | `Platform Admin`, `Super`, `Admin` | System-wide settings, user management, license configurations. |
+| `requireAdmin` | `internal`, `jwt`, `api_key` | `Platform Admin`, `Admin` | System-wide settings, user management, license configurations. |
 | `requireManager` | `internal`, `jwt`, `api_key` | Admins + `Manager` | Remediation workflows, assigning vulnerabilities, triggering scans. |
 | `requireMember` | `internal`, `jwt`, `api_key` | Admins, Managers, `Developer` | General team operations. Excludes read-only external auditors. |
 | `requireWriteAccess` | `internal`, `jwt`, `api_key` | Forbids: `Auditor` | Any mutation endpoint that read-only auditors cannot execute. |

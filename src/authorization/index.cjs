@@ -2,7 +2,6 @@
  * CommonJS entrypoint for @snapsec/authorization
  */
 const Roles = Object.freeze({
-    SUPER: "Super",
     PLATFORM_ADMIN: "Platform Admin",
     ADMIN: "Admin",
     MANAGER: "Manager",
@@ -12,7 +11,6 @@ const Roles = Object.freeze({
 
 const ROLE_HIERARCHY = Object.freeze([
     Roles.PLATFORM_ADMIN,
-    Roles.SUPER,
     Roles.ADMIN,
     Roles.MANAGER,
     Roles.DEVELOPER,
@@ -95,7 +93,6 @@ const Permissions = Object.freeze({
 
 const DefaultRolePermissions = Object.freeze({
     "Platform Admin": ["*"],
-    Super: ["*"],
     Admin: [
         "assessment:read", "assessment:create", "assessment:update", "assessment:delete", "assessment:export",
         "vulnerability:read", "vulnerability:create", "vulnerability:update", "vulnerability:delete", "vulnerability:export",
@@ -172,7 +169,7 @@ class UnauthorizedError extends Error {
 
 function isSuperOrPlatformAdmin(user) {
     const roles = extractUserRoles(user);
-    return roles.includes(Roles.SUPER) || roles.includes(Roles.PLATFORM_ADMIN);
+    return roles.includes(Roles.PLATFORM_ADMIN);
 }
 
 function isSameOrganization(user, resource) {
@@ -437,8 +434,8 @@ class AuthorizationEngine {
         const permission = `${type}:${action}`;
         const userRoles = extractUserRoles(user);
 
-        if (userRoles.includes(Roles.SUPER) || userRoles.includes(Roles.PLATFORM_ADMIN)) {
-            return { granted: true, reason: "SUPER_ROLE_BYPASS", permission, resource: type, action };
+        if (userRoles.includes(Roles.PLATFORM_ADMIN)) {
+            return { granted: true, reason: "PLATFORM_ADMIN_BYPASS", permission, resource: type, action };
         }
 
         const hasRbac = hasPermission(user, permission, this.rolePermissions);

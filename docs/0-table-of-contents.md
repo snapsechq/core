@@ -26,7 +26,7 @@ Covers token verification, authentication strategies, and Express middleware int
 
 ### 3. [Authorization Module](./authorization/0-table-of-contents.md)
 Covers access control, permission matrices, resource policies, and fluent rule checking.
-- [1. The 3-Layer Authorization Model](./authorization/1-three-layer-model.md): Identity/Super bypass -> Global RBAC -> Contextual resource policies.
+- [1. The 3-Layer Authorization Model](./authorization/1-three-layer-model.md): Identity/Platform Admin bypass -> Global RBAC -> Contextual resource policies.
 - [2. Fluent API & Engine Usage](./authorization/2-fluent-api-and-engine.md): Enforcing permissions with `.require()`, `.can()`, and `.withContext()`.
 - [3. Resource Policies & Custom Rules](./authorization/3-resource-policies-and-custom-rules.md): Built-in policies (`assessment`, `vulnerability`, `asset`), registering custom policies via `PolicyRegistry`, and error handling.
 

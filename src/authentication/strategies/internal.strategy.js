@@ -15,7 +15,7 @@ export function createInternalStrategy(config = {}) {
                     throw new Error("Invalid service key");
                 }
                 return {
-                    user: { role: "Super" },
+                    user: { role: "Admin" },
                     authType: "service_key",
                     service_req: true,
                 };
@@ -27,7 +27,7 @@ export function createInternalStrategy(config = {}) {
                     throw new Error("Invalid special access token");
                 }
                 return {
-                    user: { role: "Super" },
+                    user: { role: "Admin" },
                     authType: "special_token",
                     service_req: true,
                 };

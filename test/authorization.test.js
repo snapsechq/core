@@ -13,7 +13,7 @@ import authorization, {
 describe("@snapsec/authorization", () => {
     describe("Roles & Hierarchy", () => {
         it("correctly evaluates role hierarchy", () => {
-            expect(hasRoleAccess("Super", "Admin")).toBe(true);
+            expect(hasRoleAccess("Platform Admin", "Admin")).toBe(true);
             expect(hasRoleAccess("Admin", "Manager")).toBe(true);
             expect(hasRoleAccess("Developer", "Admin")).toBe(false);
             expect(hasRoleAccess("Auditor", "Developer")).toBe(false);
@@ -23,12 +23,12 @@ describe("@snapsec/authorization", () => {
 
     describe("Permissions & Wildcards", () => {
         it("evaluates exact and wildcard permissions", () => {
-            const superUser = { roles: ["Super"] };
+            const platformAdmin = { roles: ["Platform Admin"] };
             const adminUser = { roles: ["Admin"] };
             const devUser = { roles: ["Developer"] };
             const auditorUser = { roles: ["Auditor"] };
 
-            expect(hasPermission(superUser, "anything:read")).toBe(true);
+            expect(hasPermission(platformAdmin, "anything:read")).toBe(true);
             expect(hasPermission(adminUser, "assessment:create")).toBe(true);
             expect(hasPermission(adminUser, "org:manage_members")).toBe(true);
             expect(hasPermission(adminUser, "org:update")).toBe(true);
@@ -61,19 +61,19 @@ describe("@snapsec/authorization", () => {
             collaborators: ["user_collab_1", "user_collab_2"],
         };
 
-        it("allows Super / Platform Admin unconditionally", async () => {
-            const superUser = { id: "user_super", role: "Super" };
+        it("allows Platform Admin unconditionally", async () => {
+            const platformAdmin = { id: "user_platform_admin", role: "Platform Admin" };
 
             const canRead = await authorization
                 .resource(assessmentResource)
-                .for(superUser)
+                .for(platformAdmin)
                 .can("read");
 
             expect(canRead).toBe(true);
 
             const canDelete = await authorization
                 .resource(assessmentResource)
-                .for(superUser)
+                .for(platformAdmin)
                 .can("delete");
 
             expect(canDelete).toBe(true);
@@ -256,11 +256,11 @@ describe("@snapsec/authorization", () => {
             expect(canDelete).toBe(false);
         });
 
-        it("allows Super / Platform Admin to delete any API key unconditionally", async () => {
-            const superUser = { id: "user_super", role: "Super" };
+        it("allows Platform Admin to delete any API key unconditionally", async () => {
+            const platformAdmin = { id: "user_platform_admin", role: "Platform Admin" };
             const canDelete = await authorization
                 .resource(apiKeyOwnedByDev, "api_key")
-                .for(superUser)
+                .for(platformAdmin)
                 .can("delete");
             expect(canDelete).toBe(true);
         });
@@ -270,12 +270,18 @@ describe("@snapsec/authorization", () => {
         it("allows registering custom resource policies dynamically", async () => {
             const registry = new PolicyRegistry();
             registry.register("custom_report", {
-                read: async ({ user }) => user.role === "Super",
+                read: async ({ user }) => user.role === "Admin",
             });
 
-            const engine = new AuthorizationEngine({ policyRegistry: registry });
+            const engine = new AuthorizationEngine({
+                policyRegistry: registry,
+                rolePermissions: {
+                    Admin: ["custom_report:read"],
+                    Developer: ["custom_report:read"],
+                },
+            });
 
-            expect(await engine.can({ role: "Super" }, "read", { type: "custom_report" })).toBe(true);
+            expect(await engine.can({ role: "Admin" }, "read", { type: "custom_report" })).toBe(true);
             expect(await engine.can({ role: "Developer" }, "read", { type: "custom_report" })).toBe(false);
         });
     });
